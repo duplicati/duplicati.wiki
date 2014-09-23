@@ -50,3 +50,29 @@ We do not have a format or a method for applying the translations.
 
 
 ***
+
+**Q**: <a name="mono-synology"></a>Duplicati wont't run on Synology?
+
+**A**: That is a bug with the Mono package on Synology. They have acknowledged the problem.
+To see if you have the same issue, try running:
+`> file /var/packages/Mono/target/lib/libMonoPosixHelper.so`
+
+If you get:
+
+`/var/packages/Mono/target/lib/libMonoPosixHelper.so: ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, stripped`
+
+Then your Mono installation is flawed.
+
+If you get:
+
+`/var/packages/Mono/target/lib/libMonoPosixHelper.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, stripped`
+
+You should be alright.
+
+
+If you have the wrong versions and are comfortable replacing them, the correct versions are here:
+https://dl.dropboxusercontent.com/u/15251537/libMonoPosixHelper.so
+https://dl.dropboxusercontent.com/u/15251537/libMonoSupportW.so
+
+Also, further adventures into getting Mono on Synology can be found here:
+http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
