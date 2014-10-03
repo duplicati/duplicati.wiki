@@ -76,3 +76,20 @@ https://dl.dropboxusercontent.com/u/15251537/libMonoSupportW.so
 
 Also, further adventures into getting Mono on Synology can be found here:
 http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
+
+
+***
+
+**Q**: On Windows, I do get many access denied error messages in my Dupliati2 log
+
+**A**: Allow Duplicati to use Shadow Copies
+1. Edit your backup configuration
+2. Select the Options Tab
+3. Find the Options field and add this line: `--snapshot-policy=auto`
+4. Don't forget to save your change.
+
+From the Duplicati command line help (v2.0.65):
+**snapshot-policy** : Controls the use of disk snapshots
+Type: Enumeration, Default value: off
+This settings controls the usage of snapshots, which allows Duplicati to backup files that are locked by other programs. If this is set to "off", Duplicati will not attempt to create a disk snapshot. Setting this to "auto" makes Duplicati attempt to create a snapshot, and fail silently if that was not allowed or supported. A setting of "on" will also make Duplicati attempt to create a snapshot, but will produce a warning message in the log if it fails. Setting it to "required" will make Duplicati abort the backup if the snapshot creation fails. On windows this uses the Volume Shadow Copy Services (VSS) and requires administrative privileges. On linux this uses Logical Volume Management (LVM) and requires root privileges.
+
