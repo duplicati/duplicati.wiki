@@ -84,9 +84,13 @@ http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
 
 **A**: Allow Duplicati to use Shadow Copies
 1. Edit your backup configuration
+
 2. Select the Options Tab
+
 3. Find the Options field and add this line: `--snapshot-policy=auto`
+
 4. Don't forget to save your change.
+
 
 From the Duplicati command line help (v2.0.65):
 **snapshot-policy** : Controls the use of disk snapshots
