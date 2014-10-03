@@ -82,7 +82,8 @@ http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
 
 **Q**: On Windows, I do get many access denied error messages in my Dupliati2 log
 
-**A**: Allow Duplicati to use Shadow Copies
+**A**: By default, Duplicati does not use Shadow Copies, Allow Duplicati to use Shadow Copies to fix the issue.
+
 1. Edit your backup configuration
 
 2. Select the Options Tab
