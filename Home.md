@@ -1,5 +1,4 @@
-Welcome to the duplicati wiki!
-
+## Welcome to the duplicati wiki!
 Here you can find technical information about Duplicati 2.0.
 
 [How does it work basics](https://github.com/duplicati/duplicati/wiki/How-does-it-work---basics)
