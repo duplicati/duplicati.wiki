@@ -2,6 +2,7 @@ This is intended to give new users of Duplicati some basic technical background 
 
 # Duplicati data base
 Duplicati keeps track of it's backup process with a local database. Some times this data base can run out of sync with your actuall backup data and you may need these UI options:
+
 1. **Delete local data** (will delete the local DB)
 2. **Repair local data base** (fixes and rebuilds the DB by checking the backed up files against your local files)
 3. **Verify backup files** (performs some basic consistency checks against some random backup data - not a full verify)
