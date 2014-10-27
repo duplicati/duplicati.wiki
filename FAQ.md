@@ -1,6 +1,18 @@
 # Duplicati FAQ
 ## This page contains frequently asked questions, and serves as a place to contain those answers
 
+**Q**: <a name="filesync"></a>Can Duplicati store plain files instead of inside compressed folders?
+
+**A**: No. Duplicati is a backup tool, not a file sync tool. If you simply sync your files, you need to be certain that the system that you are storing the files on can handle the same as your local files. For example you cannot store data from a case-sensitive filesystem on a server with a case-insensitive file system.
+
+You also need a server-side handler that can update the remote files, otherwise you need to transfer complete files every time something changes. Duplicati is designed so it does not require any code installed on the remote machine.
+
+If you store plain files on the server, you loose confidentiality as all filenames and file sizes are readable.
+
+However, if this is what you want, you can search for "file mirror tool" or "file sync tool". Some open source projects that look interesting: [SparkleShare](http://sparkleshare.org/), [Mirall](http://en.opensuse.org/Mirall), [OwnCloud](http://owncloud.org/), [cSync](http://www.csync.org/), [S3 File Sync](https://amazons3filesync.codeplex.com/). There are many commercial solutions as well.
+
+***
+
 **Q**: <a name="verification-bug"></a>I get a message like: `remote file duplicati-abcdef.dindex.zip.aes is listed as Verified with size 200000 but should be -1, please verify the sha256 hash ""`. What does it mean?
 
 **A**: Duplicati version 2.0 keeps track of the state of remote files.
@@ -97,4 +109,3 @@ From the Duplicati command line help (v2.0.65):
 **snapshot-policy** : Controls the use of disk snapshots
 Type: Enumeration, Default value: off
 This settings controls the usage of snapshots, which allows Duplicati to backup files that are locked by other programs. If this is set to "off", Duplicati will not attempt to create a disk snapshot. Setting this to "auto" makes Duplicati attempt to create a snapshot, and fail silently if that was not allowed or supported. A setting of "on" will also make Duplicati attempt to create a snapshot, but will produce a warning message in the log if it fails. Setting it to "required" will make Duplicati abort the backup if the snapshot creation fails. On windows this uses the Volume Shadow Copy Services (VSS) and requires administrative privileges. On linux this uses Logical Volume Management (LVM) and requires root privileges.
-
