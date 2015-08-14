@@ -10,6 +10,7 @@ Duplicati keeps track of it's backup process with a local database. Sometimes th
 
 ## Background
 When Duplicati runs for the first time, it naturally needs to figure out what files you want it to backup.
+
 1. Duplicati looks at the list of files and directories you have defined in the backup settings (Tab "Source Data").
 2. Internally it then creates a list of all the files it finds in the directories you defined.
 3. This list can be huge and thus a database is created to hold the list of all the files you want to backup.
