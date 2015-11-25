@@ -1,0 +1,30 @@
+# Introduction
+
+duplicati is a C# project for Windows, with code access via Git. All software can be obtained for free (though restricted via their own licenses). This is a short guide with instructions for obtaining the source code checkout and building duplicati from that.
+
+# Obtain the source code
+
+Windows and Mac users can try [Source Tree](http://www.sourcetreeapp.com/), linux users have other options for Git
+
+Use your git client and clone this url:
+https://github.com/duplicati/duplicati.git
+
+# Build the source
+
+Windows users can try either [VS Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), [Xamarin Studio](https://xamarin.com/studio) or [SharpDevelop](http://www.icsharpcode.net/OpenSource/SD/Default.aspx).
+
+Mac Users will want to use [Xamarin Studio](https://xamarin.com/studio).
+
+Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless you just want to build, in which case you should look for the [xbuild](http://manpages.ubuntu.com/manpages/utopic/man1/xbuild.1.html) utility in your package manager.
+
+Duplicati should build straight away (all batteries included) on all three platforms, using either xbuild, msbuild or an IDE. The MacTrayIcon project only builds with Xamarin Studio on OSX, but it will be ignored on other platforms and by xbuild/msbuild.
+
+If you use an IDE you should set the Duplicati.GUI.TrayIcon project as the startup project and just press run, and you should be ready (remember to exit running instances first).
+
+# Building the installer and redistributable binaries
+
+The "Installer" folder has some tools and various help files for building native packages for different operating systems. Generally the build is fully cross platform, so you can build on one platform and run on another. The tools for building the packages are usually only found on the OS in question though (e.g. you cannot make an RPM package on Windows).
+
+The OSX version needs Xamarin Studio to build the tray icon, but the rest works fine. The GTK version is also working on OSX, but does not look native.
+
+When building on Windows, you need to enable the preprocessor macro \_\_WindowsGTK\_\_ and link in the GTK libraries if you want a cross platform build with a GTK tray icon.
