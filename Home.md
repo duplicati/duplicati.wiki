@@ -8,3 +8,5 @@ Here you can find technical information about Duplicati 2.0.
 * [How do filters work?](https://github.com/duplicati/duplicati/wiki/How-do-filters-work)
 
 * [How to build from source](https://github.com/duplicati/duplicati/wiki/How-to-build-from-source)
+
+* [Documentation for Developers](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
