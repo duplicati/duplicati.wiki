@@ -34,6 +34,10 @@ For each file (or folder) the full path is stored, along with an ordered list of
 
 For large files, the list of hashes may take up a substantial amount of space. For this reason, Duplicati stores the list of hashes inside a data block. For files that are smaller than a single block, the file entry in the dindex file will only contain the final file hash, as that is the same as the block that keeps it. For files larger than a single block, the list of hashes found for that path entry are "blockhashes", meaning that the data block contains hashes pointing to other blocks. In other words: there is one level of indirection.
 
+This image illustrates how files are sliced and stored on the remote destination.
+
+![Duplicati Block Processing](../images/block-engine-diagram.png)
+
 ## The local database
 To reduce storage requirements, all known hashes are stored inside an SQLite database on the local machine. This database keeps track of where all blocks are located, and what the remote storage folder is supposed to look like, and is used to verify that everything is running as expected.
 
