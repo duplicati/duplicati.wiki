@@ -36,7 +36,7 @@ For large files, the list of hashes may take up a substantial amount of space. F
 
 This image illustrates how files are sliced and stored on the remote destination.
 
-![Duplicati Block Processing](/wiki/images/block-engine-diagram.png)
+![Duplicati Block Processing](images/block-engine-diagram.png)
 
 ## The local database
 To reduce storage requirements, all known hashes are stored inside an SQLite database on the local machine. This database keeps track of where all blocks are located, and what the remote storage folder is supposed to look like, and is used to verify that everything is running as expected.
