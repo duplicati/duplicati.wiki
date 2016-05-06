@@ -9,7 +9,7 @@ You also need a server-side handler that can update the remote files, otherwise 
 
 If you store plain files on the server, you loose confidentiality as all filenames and file sizes are readable.
 
-However, if this is what you want, you can search for "file mirror tool" or "file sync tool". Some open source projects that look interesting: [rclone](http://rclone.org), [SparkleShare](http://sparkleshare.org/), [Mirall](http://en.opensuse.org/Mirall), [OwnCloud](http://owncloud.org/), [cSync](http://www.csync.org/), [S3 File Sync](https://amazons3filesync.codeplex.com/). There are many commercial solutions as well.
+However, if this is what you want, you can search for "file mirror tool" or "file sync tool". Some open source projects that look interesting: [Rclone](http://rclone.org), [SparkleShare](http://sparkleshare.org/), [Mirall](http://en.opensuse.org/Mirall), [OwnCloud](http://owncloud.org/), [cSync](http://www.csync.org/), [S3 File Sync](https://amazons3filesync.codeplex.com/). There are many commercial solutions as well.
 
 ***
 
