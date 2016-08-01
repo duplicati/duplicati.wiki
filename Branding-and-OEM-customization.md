@@ -75,7 +75,7 @@ In the example we override the default backend to be `ssh` instead of the normal
 </div>
 
 <div class="input password">
-    <label for="generic_password"> MyService Password</label>
+    <label for="generic_password">MyService Password</label>
     <input type="text" name="generic_password" id="generic_password" ng-model="$parent.Password" placeholder="Authentication password"  />
 </div>
 ```
@@ -146,7 +146,7 @@ To create the DEB package, you need to install the dependencies and grab the sou
 ```sh
 sudo apt-get install mono-devel gtk-sharp2 debhelper git
 git clone https://github.com/duplicati/duplicati
-cd Installer/fedora
+cd Installer/debian
 ENV=../.. bash build-package.sh
 ```
 
