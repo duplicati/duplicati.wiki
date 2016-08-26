@@ -92,7 +92,7 @@ http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
 
 ***
 
-**Q**: On Windows, I do get many access denied error messages in my Dupliati2 log
+**Q**: <a name="windows-vss"></a>On Windows, I do get many access denied error messages in my Duplicati2 log
 
 **A**: By default, Duplicati does not use Shadow Copies, Allow Duplicati to use Shadow Copies to fix the issue.
 
