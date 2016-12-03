@@ -57,9 +57,7 @@ Feel free to checkout the 1.3.x branch if you want to continue the development o
 
 **Q**: <a name="how-to-translate"></a>Can I please translate the user interface to my favorite language?
 
-**A**: Not yet. We are not at a place where the UI is stable enough to translate.
-We do not have a format or a method for applying the translations.
-
+**A**: Yes! Please head over to [Transifex](https://www.transifex.com/duplicati/public/) and request the language, we can then add you as a translator.
 
 ***
 
@@ -109,3 +107,5 @@ From the Duplicati command line help (v2.0.65):
 **snapshot-policy** : Controls the use of disk snapshots
 Type: Enumeration, Default value: off
 This settings controls the usage of snapshots, which allows Duplicati to backup files that are locked by other programs. If this is set to "off", Duplicati will not attempt to create a disk snapshot. Setting this to "auto" makes Duplicati attempt to create a snapshot, and fail silently if that was not allowed or supported. A setting of "on" will also make Duplicati attempt to create a snapshot, but will produce a warning message in the log if it fails. Setting it to "required" will make Duplicati abort the backup if the snapshot creation fails. On windows this uses the Volume Shadow Copy Services (VSS) and requires administrative privileges. On linux this uses Logical Volume Management (LVM) and requires root privileges.
+
+For Windows, the [AlphaVSS](https://github.com/alphaleonis/AlphaVSS) component used requires the [Visual C++ 2010 redist package](https://www.microsoft.com/en-us/download/details.aspx?id=14632) installed (it must be the 2010 version).
