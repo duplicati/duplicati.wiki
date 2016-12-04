@@ -57,7 +57,7 @@ Feel free to checkout the 1.3.x branch if you want to continue the development o
 
 **Q**: <a name="how-to-translate"></a>Can I please translate the user interface to my favorite language?
 
-**A**: Yes! Please head over to [Transifex](https://www.transifex.com/duplicati/public/) and request a new language or join an existing translation team.
+**A**: Yes! Please head over to [Transifex](https://www.transifex.com/duplicati/duplicati/) and request a new language or join an existing translation team.
 
 ***
 
