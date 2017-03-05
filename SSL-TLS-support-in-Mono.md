@@ -40,6 +40,22 @@ The bundled `mozroots.exe` tool, imports certificates from Mozilla, and can help
 sudo mono mozroots.exe --import --sync
 ```
 
+On some setups, `mozroots` fails to download the list, ironically because the links require SSL which is not working.
+In this case, you can work around the issue with by downloading the list manually:
+```
+wget -O certdata.txt "http://mxr.mozilla.org/seamonkey/source/security/nss/lib/ckfw/builtins/certdata.txt?raw=1"
+```
+
+If you do not have `wget`, but `curl` instead, use:
+```
+curl -o certdata.txt "http://mxr.mozilla.org/seamonkey/source/security/nss/lib/ckfw/builtins/certdata.txt?raw=1"
+```
+
+Then use `mozroots` with the `--file` option:
+```
+sudo mono mozroots.exe --import --sync --file certdata.txt
+```
+
 ## Ubuntu 16.04
 
 There is a special package for Ubuntu 16.04 and Debian Stretch that fixes things:
