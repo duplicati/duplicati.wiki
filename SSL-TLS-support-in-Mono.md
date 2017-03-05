@@ -1,0 +1,70 @@
+# Support for SSL/TLS with Mono
+
+If you are using a cloud-based service as the destination of your backups, such as Amazon S3, OneDrive, CloudDrive etc, you will need a set of trusted root certificates in Mono.
+
+Various versions of Mono, and various Linux distributions have different ways of setting up support for SSL. This document collects various distributions and descriptions of how to install and debug SSL with Duplicati.
+
+Technical note: Secure Socket Layer (SSL) is now largely replaced with Transport Layer Security (TLS), but for historical reasons `https` connections are commonly referred to as SSL connections, even if they are TLS.
+
+# Maybe it just works?
+
+Since Mono 3.12.0 (Jan. 2015) [SSL support should "just work" with Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync). It should work such that you operating systems list of trusted certificates is also trusted by Mono, and thus the list is always up to date.
+
+Sadly, that is not always the case.
+
+# Testing if it works
+
+Duplicati includes the Mono tool [`tlstest`](https://github.com/duplicati/duplicati/blob/master/thirdparty/TlsTest/TlsTest.cs) for debugging SSL connections.
+
+You can test if SSL is working correctly with two simple commands:
+```
+mono TlsTest.exe --web https://github.com
+mono TlsTest.exe --stream https://github.com
+```
+
+If you get no errors, SSL is working for you. You can replace the target URL to see if you get errors when you point to the service that you are using.
+
+
+# Distributions with known fixes
+
+This is a compiled list of instructions for getting SSL certificates working.
+
+## Ubuntu 14.04 and old versions of Mono
+
+The bundled `mozroots.exe` tool, imports certificates from Mozilla, and can help with the older versions:
+```
+sudo mono mozroots.exe --import --sync
+```
+
+## Ubuntu 16.04
+
+There is a special package for Ubuntu 16.04 and Debian Stretch that fixes things:
+
+```
+sudo apt-get install ca-certificates-mono
+```
+
+## Generic Debian / Ubuntu
+
+The [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
+
+```
+sudo cert-sync /etc/ssl/certs/ca-certificates.crt
+```
+
+## Generic Fedora / CentOS
+
+The [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
+
+```
+sudo cert-sync /etc/pki/tls/certs/ca-bundle.crt
+```
+
+
+## Asustor
+
+If you have figure out how to setup Mono with SSL on Asustor, please let us know
+
+## Synology
+
+If you have figure out how to setup Mono with SSL on Synology, please let us know
