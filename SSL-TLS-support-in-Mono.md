@@ -24,6 +24,10 @@ mono TlsTest.exe --stream https://github.com
 
 If you get no errors, SSL is working for you. You can replace the target URL to see if you get errors when you point to the service that you are using.
 
+Failed responses usually end with:
+```
+Error #-2146762486: CERT_E_CHAINING 0x800B010A
+```
 
 # Distributions with known fixes
 
