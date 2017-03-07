@@ -83,8 +83,8 @@ sudo cert-sync /etc/pki/tls/certs/ca-bundle.crt
 
 ## Asustor
 
-If you have figure out how to setup Mono with SSL on Asustor, please let us know
+If you have figured out how to setup Mono with SSL on Asustor, please let us know
 
 ## Synology
 
-If you have figure out how to setup Mono with SSL on Synology, please let us know
+If you have figured out how to setup Mono with SSL on Synology, please let us know
