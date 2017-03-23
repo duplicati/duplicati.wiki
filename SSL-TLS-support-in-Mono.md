@@ -87,4 +87,7 @@ If you have figured out how to setup Mono with SSL on Asustor, please let us kno
 
 ## Synology
 
-If you have figured out how to setup Mono with SSL on Synology, please let us know.
+The `cert-sync` tool works on Synology, but it is not linked correctly, so you need to supply the full path:
+```
+/var/packages/Mono/target/usr/local/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
+```
