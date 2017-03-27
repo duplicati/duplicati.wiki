@@ -72,7 +72,7 @@ The default Mono version is 2.10.8, which is too old to run Duplicati. Uninstall
 
 If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically.
 
-The [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
+If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
 
 ```
 sudo cert-sync /etc/ssl/certs/ca-certificates.crt
