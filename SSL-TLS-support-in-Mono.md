@@ -16,7 +16,7 @@ Sadly, that is not always the case.
 
 Duplicati includes the Mono tool [`tlstest`](https://github.com/duplicati/duplicati/blob/master/thirdparty/TlsTest/TlsTest.cs) for debugging SSL connections.
 
-You can test if SSL is working correctly with two simple commands:
+You can test if SSL is working correctly with two commands:
 ```
 mono TlsTest.exe --web https://github.com
 mono TlsTest.exe --stream https://github.com
@@ -68,9 +68,12 @@ sudo apt-get install ca-certificates-mono
 
 The default Mono version is 2.10.8, which is too old to run Duplicati. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
 
+When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
+
 ## Generic Debian / Ubuntu
 
-If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically.
+If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
+When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
 
 If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
 
