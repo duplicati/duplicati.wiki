@@ -56,35 +56,27 @@ Then use `mozroots` with the `--file` option:
 sudo mono mozroots.exe --import --sync --file certdata.txt
 ```
 
-## Ubuntu 16.04
-
-There is a special package for Ubuntu 16.04 and Debian Stretch that fixes things:
-
-```
-sudo apt-get install ca-certificates-mono
-```
-
 ## Debian Wheezy (7.0) and older
 
 The default Mono version is 2.10.8, which is too old to run Duplicati. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
-
-When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
 
 ## Debian Jessie (8.0)
 
 The default Mono version is 3.2.8, which can run Duplicati, but lacks the cert-sync tools. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
 
-When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
-
 ## Generic Debian / Ubuntu
 
 If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
-When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
 
 If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
 
 ```
 sudo cert-sync /etc/ssl/certs/ca-certificates.crt
+```
+
+If things still does not work, you can experiment with the environment variable:
+```
+MONO_TLS_PROVIDER=legacy
 ```
 
 ## Generic Fedora / CentOS
