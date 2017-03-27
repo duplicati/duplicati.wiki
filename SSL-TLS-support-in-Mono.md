@@ -80,6 +80,18 @@ The [release notes from Mono](http://www.mono-project.com/docs/about-mono/releas
 sudo cert-sync /etc/pki/tls/certs/ca-bundle.crt
 ```
 
+## FreeBSD 10.3
+
+First, make sure FreeBSD actually has some recent CA certificates:
+```
+pkg install ca_root_nss
+```
+
+Then sync the certificates with Mono:
+```
+cert-sync /usr/local/share/certs/ca-root-nss.crt
+```
+
 
 ## Asustor
 
