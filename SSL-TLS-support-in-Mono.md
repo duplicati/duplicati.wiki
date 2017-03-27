@@ -79,6 +79,8 @@ If things still does not work, you can experiment with the environment variable:
 MONO_TLS_PROVIDER=legacy
 ```
 
+You need at least the `mono-runtime` package and in some cases `libmono-system-net-http4.0-cil` to get SSL/TLS working.
+
 ## Generic Fedora / CentOS
 
 The [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
