@@ -70,6 +70,12 @@ The default Mono version is 2.10.8, which is too old to run Duplicati. Uninstall
 
 When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
 
+## Debian Jessie (8.0)
+
+The default Mono version is 3.2.8, which can run Duplicati, but lacks the cert-sync tools. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
+
+When using 4.8.0 there are some issues with TLS, so make sure you have set the environment variable `MONO_TLS_PROVIDER=legacy`.
+
 ## Generic Debian / Ubuntu
 
 If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
