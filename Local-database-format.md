@@ -6,4 +6,4 @@ There are two databases used in Duplicati. One is for storing backup job definit
 
 The layout of the database and the relations in the database has been documented by [@mnaiman](https://github.com/mnaiman):
 
-![Database relations and layout](https://cloud.githubusercontent.com/assets/2264442/17464239/ace31662-5cda-11e6-8f90-2bb5f3e36610.png)
+[![Database relations and layout](https://cloud.githubusercontent.com/assets/2264442/17464239/ace31662-5cda-11e6-8f90-2bb5f3e36610.png)](https://cloud.githubusercontent.com/assets/2264442/17464239/ace31662-5cda-11e6-8f90-2bb5f3e36610.png)
