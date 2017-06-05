@@ -110,4 +110,4 @@ This settings controls the usage of snapshots, which allows Duplicati to backup 
 
 For Windows, the [AlphaVSS](https://github.com/alphaleonis/AlphaVSS) component used requires the [Visual C++ 2010 redist package](https://www.microsoft.com/en-us/download/details.aspx?id=14632) installed (it must be the 2010 version).
 
-Update: for Duplicati 2.0.1.57 and later, you must use the [Visual C++ 2015 redist package](https://www.microsoft.com/en-us/download/details.aspx%3Fid%3D48145) and it _must_ be the 2015 version.
+Update: for Duplicati 2.0.1.57 and later, you must use the [Visual C++ 2015 redist package](https://www.microsoft.com/en-us/download/details.aspx?id=52685) and it _must_ be the 2015 version.
