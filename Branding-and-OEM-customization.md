@@ -17,8 +17,8 @@ Since the _ngax_ theme uses [AngularJS](https://angularjs.org), you can register
 ```javascript
 backupApp.service('OEMService', function(MyBrandingService) {});
 backupApp.service('MyBrandingService', function(BrandingService) {
-	BrandingService.appName = "Duplicati";
-	BrandingService.appSubtitle = "Powered by example.com!"
+	BrandingService.state.appName = "Duplicati";
+	BrandingService.state.appSubtitle = "Powered by example.com!"
 });
 
 ```
