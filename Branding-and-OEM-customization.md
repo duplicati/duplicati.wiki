@@ -121,7 +121,7 @@ The build process automatically checks to see if there is an `oem` folder in eit
 
 To use an existing package, download the [binary distribution](https://github.com/duplicati/duplicati/releases) you want to base your customized package on. Then use the `Installer/Windows/build-msi.bat` script to create an MSI based installer file by running it with the zip file as input.
 
-You need to have both [`msbuild`](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) as well as [`WiX`](windows installer xml) installed.
+You need to have [`msbuild`](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) (tested with Visual Studio 2015), [`WiX`](https://github.com/wixtoolset/wix3/releases) and [`7-Zip`](http://www.7-zip.org/download.html) installed. 
 
 ## Mac OSX
 
