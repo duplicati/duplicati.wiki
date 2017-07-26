@@ -31,7 +31,7 @@ If you wish to provide a custom backend, that can be accomplished by hooking int
 
 ```javascript
 backupApp.service('OEMService', function(MyBackendService) {});
-backupApp.service('MyBackendService', function(EditUriBackendConfig, EditUriBuiltins) {
+backupApp.service('MyBackendService', function(EditUriBackendConfig, EditUriBuiltins, AppUtils) {
 	var SERVER_HOST = 'example.com';
 	var SERVER_PORT = 22;
 	var SERVER_URL = 'ssh://' + SERVER_HOST + ':' + SERVER_PORT;
@@ -40,6 +40,7 @@ backupApp.service('MyBackendService', function(EditUriBackendConfig, EditUriBuil
 	EditUriBackendConfig.templates['ssh'] = '../oem/ngax/templates/backends/mybackend.html';
 
 	EditUriBackendConfig.builders['ssh'] = function(scope) {
+		var opts = {};
 		EditUriBackendConfig.merge_in_advanced_options(scope, opts);
 		var url = AppUtils.format('ssh://{0}/{1}{2}',
 			SERVER_HOST + ':' + SERVER_PORT,
