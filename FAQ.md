@@ -115,4 +115,9 @@ For old Duplicati (up to version 2.0.1.56 released 21.4.2017) the [AlphaVSS](htt
 
 For Windows and Duplicati 2.0.1.57 and later, you must use the [Visual C++ 2015 redist package](https://www.microsoft.com/en-us/download/details.aspx?id=52685) and it _must_ be the 2015 version.
 
+***
+
+**Q**: <a name="Backup Retention v2"></a> How does the backup retention work for Duplicatie v2 work? And how does the setting "keep this number of backups" work?
+
+**A**: For detailed information see this forum thread (https://groups.google.com/forum/#!topic/duplicati/VJEFZ9JufAQ)
 
