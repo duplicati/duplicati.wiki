@@ -1,5 +1,8 @@
 # Duplicati FAQ
 ## This page contains frequently asked questions, and serves as a place to contain those answers
+**Q**: <a name="how_to_setup_email_notifications></a>How to setup email notifications?
+
+**A**: See this Forum post: <a href='https://forum.duplicati.com/t/how-to-set-up-email-notification/233/6'>How to setup email notification</a>
 
 **Q**: <a name="filesync"></a>Can Duplicati store plain files instead of inside compressed folders?
 
