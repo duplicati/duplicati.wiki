@@ -117,7 +117,7 @@ For Windows and Duplicati 2.0.1.57 and later, you must use the [Visual C++ 2015 
 
 ***
 
-**Q**: <a name="Backup Retention v2"></a> How does the backup retention work for Duplicatie v2 work? And how does the setting "keep this number of backups" work?
+**Q**: <a name="Backup Retention v2"></a> How does the backup retention for Duplicatie v2 work? And how does the setting "keep this number of backups" work?
 
 **A**: For detailed information see this forum thread (https://groups.google.com/forum/#!topic/duplicati/VJEFZ9JufAQ)
 
