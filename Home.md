@@ -11,4 +11,4 @@ Here you can find technical information about Duplicati 2.0.
 
 * [Documentation for Developers](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
 
-* [Customization and Branding information](https://github.com/duplicati/duplicati/wiki/Branding-and-OEM-customization)
+* [Branding and OEM customization](https://github.com/duplicati/duplicati/wiki/Branding-and-OEM-customization)
