@@ -1,19 +1,19 @@
 # Introduction
 
-duplicati is a C# project for Windows, with code access via Git. All software can be obtained for free (though restricted via their own licenses). This is a short guide with instructions for obtaining the source code checkout and building duplicati from that.
+Duplicati is a C# project for Windows, with code access via Git. All software can be obtained for free (though restricted via their own licenses). This is a short guide with instructions for obtaining the source code checkout and building Duplicati from that.
 
 # Obtain the source code
 
-Windows and Mac users can try [Source Tree](http://www.sourcetreeapp.com/), linux users have other options for Git
+Windows and Mac users can try [Source Tree](http://www.sourcetreeapp.com/), Linux users have other options for Git.
 
-Use your git client and clone this url:
+Use your Git client and clone this URL:
 https://github.com/duplicati/duplicati.git
 
 # Build the source
 
 Windows users can try either [VS Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), [Xamarin Studio](https://xamarin.com/studio) or [SharpDevelop](http://www.icsharpcode.net/OpenSource/SD/Default.aspx).
 
-Mac Users will want to use [Xamarin Studio](https://xamarin.com/studio).
+Mac users will want to use [Xamarin Studio](https://xamarin.com/studio).
 
 Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless you just want to build, in which case you should look for the [xbuild](http://manpages.ubuntu.com/manpages/utopic/man1/xbuild.1.html) utility in your package manager.
 
