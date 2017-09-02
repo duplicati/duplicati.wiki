@@ -1,4 +1,4 @@
-## Welcome to the duplicati wiki!
+## Welcome to the Duplicati wiki!
 Here you can find technical information about Duplicati 2.0.
 
 * [How does it work - the basics](https://github.com/duplicati/duplicati/wiki/How-does-it-work---the--basics)
@@ -9,6 +9,6 @@ Here you can find technical information about Duplicati 2.0.
 
 * [How to build from source](https://github.com/duplicati/duplicati/wiki/How-to-build-from-source)
 
-* [Documentation for Developers](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
+* [Developers documentation](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
 
 * [Branding and OEM customization](https://github.com/duplicati/duplicati/wiki/Branding-and-OEM-customization)
