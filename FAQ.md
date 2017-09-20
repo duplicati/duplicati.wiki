@@ -1,5 +1,7 @@
 # Duplicati FAQ
 ## This page contains frequently asked questions, and serves as a place to contain those answers
+Also see the: <a href='https://forum.duplicati.com/c/howto'>Forum howto</a> section for more FAQ
+
 **Q**: <a name="how_to_setup_email_notifications"></a>How to setup email notifications?
 
 **A**: See this Forum post: <a href='https://forum.duplicati.com/t/how-to-set-up-email-notification/233/6'>How to setup email notification</a>
