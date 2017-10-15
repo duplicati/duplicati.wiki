@@ -12,3 +12,5 @@ Here you can find technical information about Duplicati 2.0.
 * [Developers documentation](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
 
 * [Branding and OEM customization](https://github.com/duplicati/duplicati/wiki/Branding-and-OEM-customization)
+
+* [Headless installation on Debian or Ubuntu](https://github.com/duplicati/duplicati/wiki/Headless-installation-on-Debian-or-Ubuntu)
