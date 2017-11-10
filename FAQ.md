@@ -99,7 +99,7 @@ http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
 
 **A**: By default, Duplicati does not use Shadow Copies, Allow Duplicati to use Shadow Copies to fix the issue.
 
-1. Duplicati must run as service (https://www.duplicati.com/articles/Way-To-Make-A-Backup/#service-component)
+1. Duplicati must run as service (https://forum.duplicati.com/t/migrating-from-user-to-service-install-on-windows/660)
 
 2. Edit your backup configuration
 
