@@ -99,13 +99,15 @@ http://blog.hexad.dk/2013/11/mono-323-on-synology-ds210.html
 
 **A**: By default, Duplicati does not use Shadow Copies, Allow Duplicati to use Shadow Copies to fix the issue.
 
-1. Edit your backup configuration
+1. Duplicati must run as service (https://www.duplicati.com/articles/Way-To-Make-A-Backup/#service-component)
 
-2. Select the Options Tab
+2. Edit your backup configuration
 
-3. Find the Options field and add this line: `--snapshot-policy=auto`
+3. Select the Options Tab
 
-4. Don't forget to save your change.
+4. Find the Options field and add this line: `--snapshot-policy=auto`
+
+5. Don't forget to save your change.
 
 
 From the Duplicati command line help (v2.0.65):
