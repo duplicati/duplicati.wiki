@@ -128,7 +128,7 @@ You need:
 - [`7-Zip`](http://www.7-zip.org/download.html) installed. 
 - 7zip and Wix directories added to the Windows path.
 
-build-msi.bat must be run from the `Installer/Windows` directory. Also for Visual Studio 2017 you need to run `Command Prompt for VS 2017` instead of the regular `Command`. This way the Visual Studio environment variables and path will be properly initialized.
+`build-msi.bat` must be run from the `Installer/Windows` directory. If you have installed Visual Studio 2017 you need to run `Command Prompt for VS 2017` instead of the regular `Command`. This way the Visual Studio environment variables and path will be properly initialized.
 
 ## Mac OSX
 
