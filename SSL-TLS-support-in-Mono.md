@@ -104,7 +104,11 @@ cert-sync /usr/local/share/certs/ca-root-nss.crt
 
 ## Asustor
 
-If you have figured out how to setup Mono with SSL on Asustor, please let us know.
+
+Login and type:
+```
+sudo /usr/local/AppCentral/mono/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
+```
 
 ## Synology
 
