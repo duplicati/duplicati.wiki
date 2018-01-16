@@ -114,5 +114,5 @@ sudo /usr/local/AppCentral/mono/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
 
 The `cert-sync` tool works on Synology, but it is not linked correctly, so you need to supply the full path:
 ```
-/var/packages/Mono/target/usr/local/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
+sudo /var/packages/Mono/target/usr/local/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
 ```
