@@ -66,7 +66,7 @@ Feel free to checkout the 1.3.x branch if you want to continue the development o
 
 ***
 
-**Q**: <a name="mono-synology"></a>Duplicati wont't run on Synology?
+**Q**: <a name="mono-synology"></a>Duplicati won't run on Synology?
 
 **A**: That is a bug with the Mono package on Synology. They have acknowledged the problem.
 To see if you have the same issue, try running:
