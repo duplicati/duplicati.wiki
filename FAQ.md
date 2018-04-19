@@ -6,6 +6,8 @@ Also see the: <a href='https://forum.duplicati.com/c/howto'>Forum howto</a> sect
 
 **A**: See this Forum post: <a href='https://forum.duplicati.com/t/how-to-set-up-email-notification/233/6'>How to setup email notification</a>
 
+***
+
 **Q**: <a name="filesync"></a>Can Duplicati store plain files instead of inside compressed folders?
 
 **A**: No. Duplicati is a backup tool, not a file sync tool. If you simply sync your files, you need to be certain that the system that you are storing the files on can handle the same as your local files. For example you cannot store data from a case-sensitive filesystem on a server with a case-insensitive file system.
