@@ -33,6 +33,23 @@ Error #-2146762486: CERT_E_CHAINING 0x800B010A
 
 This is a compiled list of instructions for getting SSL certificates working.
 
+## Generic Debian / Ubuntu
+
+Installing the ```ca-certificates-mono``` package will add certificates. If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
+
+If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
+
+```
+sudo cert-sync /etc/ssl/certs/ca-certificates.crt
+```
+
+If things still does not work, you can experiment with the environment variable:
+```
+MONO_TLS_PROVIDER=legacy
+```
+
+You need at least the `mono-runtime` package and in some cases `libmono-system-net-http4.0-cil` to get SSL/TLS working.
+
 ## Ubuntu 14.04 and old versions of Mono
 
 The bundled `mozroots.exe` tool, imports certificates from Mozilla, and can help with the older versions:
@@ -55,31 +72,15 @@ Then use `mozroots` with the `--file` option:
 ```
 sudo mono mozroots.exe --import --sync --file certdata.txt
 ```
+## Debian Jessie (8.0)
+
+The default Mono version is 3.2.8, which can run Duplicati, but lacks the cert-sync tools. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
+
 
 ## Debian Wheezy (7.0) and older
 
 The default Mono version is 2.10.8, which is too old to run Duplicati. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
 
-## Debian Jessie (8.0)
-
-The default Mono version is 3.2.8, which can run Duplicati, but lacks the cert-sync tools. Uninstall any Mono packages and then use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/), which will give you the latest version of Mono and the `ca-certificates-mono` package which fixes SSL.
-
-## Generic Debian / Ubuntu
-
-Installing the ```ca-certificates-mono``` package will add certificates. If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
-
-If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
-
-```
-sudo cert-sync /etc/ssl/certs/ca-certificates.crt
-```
-
-If things still does not work, you can experiment with the environment variable:
-```
-MONO_TLS_PROVIDER=legacy
-```
-
-You need at least the `mono-runtime` package and in some cases `libmono-system-net-http4.0-cil` to get SSL/TLS working.
 
 ## Generic Fedora / CentOS
 
