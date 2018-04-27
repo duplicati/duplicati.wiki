@@ -66,7 +66,7 @@ The default Mono version is 3.2.8, which can run Duplicati, but lacks the cert-s
 
 ## Generic Debian / Ubuntu
 
-If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
+Installing the ```ca-certificates-mono``` package will add certificates. If possible, use the [Mono supplied Debian packages](http://www.mono-project.com/docs/getting-started/install/linux/) instead of the Mono packages in APT as they are really outdated. If you install the packages from the Mono repository, they generally fix the certificate issues automatically. 
 
 If that is not an option, the [release notes from Mono](http://www.mono-project.com/docs/about-mono/releases/3.12.0/#cert-sync) suggest running `cert-sync`:
 
