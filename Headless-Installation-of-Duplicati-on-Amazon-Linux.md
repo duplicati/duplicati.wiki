@@ -1,9 +1,9 @@
 # Introduction
 This page has built upon (aka "steals shamelessly") the work of others, and is not quite complete. However it should help as a guide to getting Duplicati working on Amazon Linux, and possibly Centos as well. It's definitely not perfect, it may have gaping security holes as I've run everything as root, and right now the service starts and stops ok but the "stop" says "failed" even though it works. Maybe someone else can help with that. It's definitely a work in progress.
 
-On my t2.nano Duplicati takes around 100MB of RAM, of my 500MB of physical RAM and 500MB of swap. I already run Nginx, MySQL, PHP, fail2ban, and maybe a couple of other small things, so memory is quite tight. I've scheduled Duplicati to start 5 minutes before the scheduled backups, then stop a little while after the backups should finish. If that's successful I'll add the scripts later.
+On my t2.nano Duplicati takes around 100MB of RAM, of my 500MB of physical RAM and 500MB of swap. I already run Nginx, MySQL, PHP, fail2ban, and maybe a couple of other small things, so memory is quite tight. Initially I scheduled Duplicati to start 5 minutes before the scheduled backups, then stop a little while after the backups should finish. Now I've disabled the web server and I have cron running Duplicati from the command line - with the command line parameters worked out using the very useful web interface "export command line" function. It uses the same amount of RAM when it's running, but it's cleaner.
 
-If you ever have the choice of Amazon Linux or Ubuntu, choose Ubuntu. More packages are available, and they're more up to date.
+If you ever have the choice of Amazon Linux or Ubuntu, choose Ubuntu. More packages are easily available, and they're more up to date.
 
 
 # Installation instructions
