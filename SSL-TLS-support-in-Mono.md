@@ -109,6 +109,11 @@ cert-sync /usr/local/share/certs/ca-root-nss.crt
 Login and type:
 ```
 sudo /usr/local/AppCentral/mono/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
+
+On Mono version 5.8.1.0.r6 the following command works:
+
+sudo mono /usr/local/AppCentral/mono/lib/mono/4.5/cert-sync.exe /etc/ssl/certs/ca-certificates
+.crt
 ```
 
 ## Synology
