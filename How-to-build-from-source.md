@@ -4,7 +4,7 @@ Duplicati is a C# project for Windows, with code access via Git. All software ca
 
 # Obtain the source code
 
-Windows and Mac users can try [Source Tree](http://www.sourcetreeapp.com/), Linux users have other options for Git.
+Windows and Mac users can try [Source Tree](http://www.sourcetreeapp.com/) (although it looks like it requires either a bitbucket or atlassian account), Linux users have other options for Git.
 
 Use your Git client and clone this URL:
 https://github.com/duplicati/duplicati.git
