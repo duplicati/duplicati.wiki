@@ -94,6 +94,9 @@ The backends provide an abstraction for a storage method where Duplicati can sto
 
 # Webserver
 
+# Logging
+Description of how logging is implemented and where logs are stored.
+
 # REST API
 
 # Angular UI
