@@ -5,7 +5,7 @@ First, you need to install some dependencies: python3, pip3, gpg:
     sudo apt install python3 python3-pip gnupg
 Then, you need the python dependencies:
 
-    sudo pip3 install pyAesCrypt gnupg
+    sudo pip3 install pyAesCrypt python-gnupg
 
 Generate a private key if you don't have one yet:
 
