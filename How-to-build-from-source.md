@@ -15,7 +15,15 @@ Windows users can try either [VS Community Edition](https://www.visualstudio.com
 
 Mac users will want to use [Xamarin Studio](https://xamarin.com/studio).
 
-Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless you just want to build, in which case you should look for the [xbuild](http://manpages.ubuntu.com/manpages/utopic/man1/xbuild.1.html) utility in your package manager.
+Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless you just want to build, in which case you should look for the [xbuild](http://manpages.ubuntu.com/manpages/utopic/man1/xbuild.1.html) utility in your package manager.  If you encounter a warning like `Warning: this build does not support GTK, rebuild with ENABLE_GTK defined`, you may need to create a file `<repository root>/Duplicati/GUI/Duplicati.GUI.TrayIcon/Duplicati.GUI.TrayIcon.csproj.user` with the following contents:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants),ENABLE_GTK</DefineConstants>
+	</PropertyGroup>
+</Project>
+```
 
 Duplicati should build straight away (all batteries included) on all three platforms, using either xbuild, msbuild or an IDE. The MacTrayIcon project only builds with Xamarin Studio on OSX, but it will be ignored on other platforms and by xbuild/msbuild.
 
