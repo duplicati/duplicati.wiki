@@ -25,7 +25,7 @@ Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless 
 </Project>
 ```
 
-Duplicati should build straight away (all batteries included) on all three platforms, using either xbuild, msbuild or an IDE. The MacTrayIcon project only builds with Xamarin Studio on OSX, but it will be ignored on other platforms and by xbuild/msbuild.
+Other than that, Duplicati should build straight away (all batteries included) on all three platforms, using either xbuild, msbuild or an IDE. The MacTrayIcon project only builds with Xamarin Studio on OSX, but it will be ignored on other platforms and by xbuild/msbuild.
 
 If you use an IDE you should set the Duplicati.GUI.TrayIcon project as the startup project and just press run, and you should be ready (remember to exit running instances first).
 
