@@ -19,9 +19,9 @@ Linux users will want to use [MonoDevelop](http://www.monodevelop.com/), unless 
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-	<PropertyGroup>
-		<DefineConstants>$(DefineConstants),ENABLE_GTK</DefineConstants>
-	</PropertyGroup>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants),ENABLE_GTK</DefineConstants>
+  </PropertyGroup>
 </Project>
 ```
 
