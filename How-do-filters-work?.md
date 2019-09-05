@@ -55,4 +55,4 @@ For instance test the above example on a [linuxserver docker](https://hub.docker
 
 `docker exec duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ --exclude='[/mnt/user/media/Movie.*/]' --include='[/mnt/user/Movie/.*]' --exclude='[/mnt/([^/]*/){2}.*]' --exclude='[/mnt/([^/]*/){0,1}[^/]+]'`
 
-(a current problem though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
+(a current [issue](https://github.com/duplicati/duplicati/issues/3891) though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
