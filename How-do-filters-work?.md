@@ -48,7 +48,7 @@ The last filter removes all files /mnt/x/file and /mnt/file.
 
 Here we utilize that in duplicati all folders end in /, while a file does not end in / (for Linux, for Windows its backslash).
 
-** Testing Filters **
+# Testing Filters
 Filters can be tested with the command line tool, see https://github.com/duplicati/duplicati/wiki/Headless-installation-on-Debian-or-Ubuntu and https://duplicati.readthedocs.io/en/latest/04-using-duplicati-from-the-command-line/
 
 For instance test the above example on a [linuxserver docker](https://hub.docker.com/r/linuxserver/duplicati) instance (or [duplicati/duplicati](https://hub.docker.com/r/duplicati/duplicati) with 
