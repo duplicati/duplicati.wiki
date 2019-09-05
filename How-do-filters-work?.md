@@ -37,6 +37,7 @@ Besides filter rules there are settings that can exclude specific files by their
 
  Duplicati reads the filter lines one by one, and goes with the first match for each path. If a parent path matches an exclude that whole tree is cut off. So lets first match the movies we don't want, then the media we do want, then filter the rest of the stuff away.
 
+ * Source set: /mnt/
  * Exclude RegEXp: `/mnt/(disk\d*|user)/media/Movie.*`
  * Include RegEXp: `/mnt/(disk\d*|user)/media/.*`
  * Exclude RegEXp: `/mnt/([^/]*/){2}.*`
@@ -47,3 +48,11 @@ The last filter removes all files /mnt/x/file and /mnt/file.
 
 Here we utilize that in duplicati all folders end in /, while a file does not end in / (for Linux, for Windows its backslash).
 
+** Testing Filters **
+Filters can be tested with the command line tool, see https://github.com/duplicati/duplicati/wiki/Headless-installation-on-Debian-or-Ubuntu and https://duplicati.readthedocs.io/en/latest/04-using-duplicati-from-the-command-line/
+
+For instance test the above example on a [linuxserver docker](https://hub.docker.com/r/linuxserver/duplicati) instance (or [duplicati/duplicati](https://hub.docker.com/r/duplicati/duplicati) with 
+
+`docker exec -it duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ --exclude='[/mnt/user/media/Movie.*/]' --include='[/mnt/user/Movie/.*]' --exclude='[/mnt/([^/]*/){2}.*]' --exclude='[/mnt/([^/]*/){0,1}[^/]+]'`
+
+(a current problem though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
