@@ -53,6 +53,6 @@ Filters can be tested with the command line tool, see https://github.com/duplica
 
 For instance test the above example on a [linuxserver docker](https://hub.docker.com/r/linuxserver/duplicati) instance (or [duplicati/duplicati](https://hub.docker.com/r/duplicati/duplicati) with 
 
-`docker exec -it duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ --exclude='[/mnt/user/media/Movie.*/]' --include='[/mnt/user/Movie/.*]' --exclude='[/mnt/([^/]*/){2}.*]' --exclude='[/mnt/([^/]*/){0,1}[^/]+]'`
+`docker exec duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ --exclude='[/mnt/user/media/Movie.*/]' --include='[/mnt/user/Movie/.*]' --exclude='[/mnt/([^/]*/){2}.*]' --exclude='[/mnt/([^/]*/){0,1}[^/]+]'`
 
 (a current problem though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
