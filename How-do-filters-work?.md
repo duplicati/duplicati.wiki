@@ -58,3 +58,7 @@ For instance test the above example on a [linuxserver docker](https://hub.docker
 (a current [issue](https://github.com/duplicati/duplicati/issues/3891) though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
 
 **Building Regular Expressions:** There are lots of online services such as [Skinners RegExp engine](https://regexr.com) to help build correct regular expressions.
+
+# Issues to beware of
+
+Filters may unselect all files in a folder but not the folder itself. When that happens an empty folder will be in the backup. See [issue #1675 on --exclude-empty-folders ](https://github.com/duplicati/duplicati/issues/1675)
