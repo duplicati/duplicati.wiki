@@ -122,9 +122,3 @@ The `cert-sync` tool works on Synology, but it is not linked correctly, so you n
 ```
 sudo /var/packages/Mono/target/usr/local/bin/cert-sync /etc/ssl/certs/ca-certificates.crt
 ```
-
-## Mac OS
-If you get errors and Mono won't use Mac OS' built in cert store, you may need to execute
-```
-curl -O https://curl.haxx.se/ca/cacert.pem; cert-sync --user cacert.pem; rm cacert.pem
-```
