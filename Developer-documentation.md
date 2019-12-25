@@ -102,13 +102,3 @@ Description of how logging is implemented and where logs are stored.
 # Angular UI
 
 # Themes
-
-# Debugging in Visual Studio
-To run Duplacti 2 with debugger attached, you have to set a environment variable, to prevent the autoupdater from launching a new instance. Otherwise you'll get the "The breakpoint will not currently be hit no symbols have been loaded for this document"-notification in Visual Studio.
-
-- Open System Properties (on Windows 10 type: SystemPropertiesAdvanced in StartMenu).
-- Click Environment Variables.
-- Add a new variable named: AUTOUPDATER_Duplicati_SKIP_UPDATE
-- Set it's value to 1
-
-Confirm it works by starting a new Command Prompt and type SET UTOUPDATER and you should see it there.
