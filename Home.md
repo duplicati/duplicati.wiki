@@ -9,6 +9,8 @@ Here you can find technical information about Duplicati 2.0.
 
 * [How to build from source](https://github.com/duplicati/duplicati/wiki/How-to-build-from-source)
 
+* [How to run with debugger in Visual Studio](https://github.com/duplicati/duplicati/wiki/Debugging-in-Visual-Studio)
+
 * [Developers documentation](https://github.com/duplicati/duplicati/wiki/Developer-Documentation)
 
 * [Branding and OEM customization](https://github.com/duplicati/duplicati/wiki/Branding-and-OEM-customization)
