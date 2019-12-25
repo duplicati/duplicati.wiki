@@ -1,4 +1,4 @@
-To run Duplacti 2 with debugger attached, you have to set a environment variable, to prevent the autoupdater from launching a new instance. Otherwise you'll get the "The breakpoint will not currently be hit no symbols have been loaded for this document"-notification in Visual Studio.
+To run Duplicati 2 with debugger attached, you have to set a environment variable, to prevent the autoupdater from launching a new instance. Otherwise you'll get the "The breakpoint will not currently be hit no symbols have been loaded for this document"-notification in Visual Studio.
 
 - Open System Properties (type `SystemPropertiesAdvanced` in StartMenu).
 - Click Environment Variables.
