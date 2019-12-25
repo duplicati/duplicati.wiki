@@ -89,6 +89,16 @@ When a snapshot has been made, all writes to disk are duplicated, such that the 
 
 One unavoidable nuisance with the VSS and LVM support is that they require Administrative (root) privileges. From a security perspective, this makes perfect sense: the snapshot provides unhindered access to all files and folders on the disk. Users needing VSS or LVM support, must make sure they run Duplicati with the required privileges, or the snapshot will fail.
 
+# Debugging in Visual Studio
+To run Duplacti 2 with debugger attached, you have to set a environment variable, to prevent the autoupdater from launching a new instance. Otherwise you'll get the "The breakpoint will not currently be hit no symbols have been loaded for this document"-notification in Visual Studio.
+
+- Open System Properties (on Windows 10 type: SystemPropertiesAdvanced in StartMenu).
+- Click Environment Variables.
+- Add a new variable named: AUTOUPDATER_Duplicati_SKIP_UPDATE
+- Set it's value to 1
+
+Confirm it works by starting a new Command Prompt and type SET UTOUPDATER and you should see it there.
+
 # Backends
 The backends provide an abstraction for a storage method where Duplicati can store data.
 
