@@ -6,7 +6,7 @@ The first part of this document describes how to accomplish various common tasks
 
 The simplest for of customization is to add some additional text in the user interface. To avoid conflicting with existing and future updates, all customizations should be added in the `Duplicati/Server/webroot/oem` folder. For each theme there is an existing folder, e.g. for the _ngax_ theme, you would replace the file `Duplicati/Server/webroot/oem/ngax/scripts/oem.js`.
 
-This file is empty, but loaded in automatically, such that there is no need to change any html files. A similar `oem.css` file is also provided for style tweaks, but now shown in this document.
+This file is empty, but loaded in automatically, such that there is no need to change any html files. A similar `oem.css` file is also provided for style tweaks, but not shown in this document.
 
 This, combined with the build process makes it simple to tweak the user experience, but does not allow changes beyond the web interface.
 
