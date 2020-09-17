@@ -11,7 +11,7 @@ https://github.com/duplicati/duplicati.git
 
 # Build the source
 
-Windows users can try either [VS Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), [Xamarin Studio](https://xamarin.com/studio) or [SharpDevelop](http://www.icsharpcode.net/OpenSource/SD/Default.aspx). when using VS you'll also have to install the [NUnit 3 Test Adapter](https://marketplace.visualstudio.com/items?itemName=NUnitDevelopers.NUnit3TestAdapter) in order for executing the unit tests. 
+Windows users can try either [VS Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), [Xamarin Studio](https://xamarin.com/studio) or [SharpDevelop](http://www.icsharpcode.net/OpenSource/SD/Default.aspx). When using VS you'll also have to install the [NUnit 3 Test Adapter](https://marketplace.visualstudio.com/items?itemName=NUnitDevelopers.NUnit3TestAdapter) in order for executing the unit tests. 
 
 Mac users will want to use [Xamarin Studio](https://xamarin.com/studio).
 
