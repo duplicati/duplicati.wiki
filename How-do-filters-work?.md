@@ -1,3 +1,5 @@
+Also see [Duplicati 2 User's Manual > Filters](https://duplicati.readthedocs.io/en/latest/appendix-d-filters/)
+
 # General concept
 
 Duplicati 2.0 can include or exclude files and folders from your backup based on so-called filters. A filter can consist of various rules. And a rule decides if a file is to be included to the backup or excluded from it. This decision is made based on the name of the file or folder. Besides these name-based rules there is also a set of specific settings which exclude files with specific attributes (like system files or hidden files) or files that exceed a specific size.
@@ -29,36 +31,40 @@ Besides filter rules there are settings that can exclude specific files by their
 
 **Include some files, exclude others.** Now let’s define a filter that does both of the above. First it excludes @eaDir specifying `-*/@eaDir/`. Then it includes only JPG files specifying `+*.jpg`. The problem here is, that Duplicati includes all files and folders per default. This means that e.g. /photos/movie.avi will also be part of the backup. To make the including rule effective an additional rule is required that excludes all files that do not match any of the current rules. The filter must say “exclude this, exclude that, include this but nothing else”. The best rule for “but nothing else” is a regular expression that excludes all files. It is `-[.*[^/]]` on Linux or Mac, and on Windows the rule is `-[.*[^\\]]`. The rule says “exclude everything that is not a folder”. The final filter for Linux or Mac then is `-*/@eaDir/ +*.jpg +*.jpeg -[.*[^/]]`. For Windows, that is `-*/@eaDir/ +*.jpg +*.jpeg -[.*[^\\]]`. Duplicati will process all folders but @eaDir/ and it will include JPG and JPEG files but exclude all other files.
 
-**Advanced: Include some top and deeper level paths, exclude others.** 
- * Suppose we want /mnt/user/media/X, where X is everything except 'root' folders starting with Movie. 
- * Also suppose we also want /mnt/diskN/media/X, where N is a number
- * We don't want /mnt/user0/[anything] 
- * Nor do we want /mnt/user/secrets
+**Advanced regexp example** 
+ * Suppose we want `/mnt/(user|disk\d+)/media/.*` but not `Movie.*` folders within `media/`
+   * This includes `/mnt/user/media/X`, `/mnt/disk23/media/Y`, but not `/mnt/user/media/Movie/DieHard.mkv`. 
+   * We don't want `/mnt/user0/.*`, or `/mnt/user/secrets`
 
- Duplicati reads the filter lines one by one, and goes with the first match for each path. If a parent path matches an exclude that whole tree is cut off. So lets first match the movies we don't want, then the media we do want, then filter the rest of the stuff away.
+Duplicati reads the filter lines one by one, and goes with the first match for each path. If a parent path matches an exclude then that whole tree is cut off. Conceptually its easiest to build the expressions by starting at the top of the folder hierarchy and move down one level including/excluding the desired files, for more complex patterns like this example. So let us first match the parent folders we want to be processed, then remove those we don't want. Then we add the subfolder we want, and exclude all others. Since I want everything  movies we don't want, then the media we do want, then filter the rest of the stuff away.
 
  * Source set: /mnt/
- * Exclude RegEXp: `/mnt/(disk\d*|user)/media/Movie.*`
- * Include RegEXp: `/mnt/(disk\d*|user)/media/.*`
- * Exclude RegEXp: `/mnt/([^/]*/){2}.*`
- * Exclude RegEXp: `/mnt/([^/]*/){0,1}[^/]+`
+ * `--include="[/mnt/(disk\d*|user)/]" `
+ * `--exclude="[/mnt/[^/]*/]" `
+ * `--include="[/mnt/[^/]*/media/]" `
+ * `--exclude="[/mnt/[^/]*/[^/]*/]" `
+ * `--exclude="[/mnt/[^/]*/media/Movie.*/]" `
+ * `--include="[/mnt/[^/]*/media/.*/]" `
 
-The second last filter removes all paths /mnt/x/y/[anything].
-The last filter removes all files /mnt/x/file and /mnt/file.
+The last filter can be omitted, as files which do not match a filter are included (unless all filters are include filters)
 
-Here we utilize that in duplicati all folders end in /, while a file does not end in / (for Linux, for Windows its backslash).
+Here we utilize that in Duplicati all folders end in /, while a file does not end in / (for Linux, for Windows its backslash).
 
 # Testing Filters
 Filters can be tested with the command line tool, see https://github.com/duplicati/duplicati/wiki/Headless-installation-on-Debian-or-Ubuntu and https://duplicati.readthedocs.io/en/latest/04-using-duplicati-from-the-command-line/
 
-For instance test the above example on a [linuxserver docker](https://hub.docker.com/r/linuxserver/duplicati) instance (or [duplicati/duplicati](https://hub.docker.com/r/duplicati/duplicati) with 
+For instance test the above example on a [linuxserver docker](https://hub.docker.com/r/linuxserver/duplicati) or [duplicati/duplicati](https://hub.docker.com/r/duplicati/duplicati) with 
 
-`docker exec duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ --exclude='[/mnt/user/media/Movie.*/]' --include='[/mnt/user/Movie/.*]' --exclude='[/mnt/([^/]*/){2}.*]' --exclude='[/mnt/([^/]*/){0,1}[^/]+]'`
+```
+docker exec duplicati mono /app/duplicati/Duplicati.CommandLine.exe test-filters /mnt/ \
+ --include="[/mnt/(disk\d*|user)/]" \
+ --exclude="[/mnt/[^/]*/]" \
+ --include="[/mnt/[^/]*/media2/]" \
+ --exclude="[/mnt/[^/]*/[^/]*/]" \
+ --exclude="[/mnt/[^/]*/media2/Movie.*/]" \
+ --include="[/mnt/[^/]*/media2/.*/]"  
+```
 
 (a current [issue](https://github.com/duplicati/duplicati/issues/3891) though is that it fails with `|` in v2.0.4.23_beta_2019-07-14 in the linuxserver docker, probably a linux issue)
 
 **Building Regular Expressions:** There are lots of online services such as [Skinners RegExp engine](https://regexr.com) to help build correct regular expressions.
-
-# Issues to beware of
-
-Filters may unselect all files in a folder but not the folder itself. When that happens an empty folder will be in the backup. See [issue #1675 on --exclude-empty-folders ](https://github.com/duplicati/duplicati/issues/1675)
