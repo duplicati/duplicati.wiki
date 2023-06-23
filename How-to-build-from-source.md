@@ -29,6 +29,14 @@ Other than that, Duplicati should build straight away (all batteries included) o
 
 If you use an IDE you should set the Duplicati.GUI.TrayIcon project as the startup project and just press run, and you should be ready (remember to exit running instances first).
 
+## Troubleshooting for Windows (Visual Studio)
+- If there are problems with .NET versions, other versions might need to be installed using the Visual Studio Installer.
+- Nuget packages can be broken when first opening the solution. If restore via right click does not work, the [nuget exe](https://www.nuget.org/downloads) might work: `nuget restore Duplicati.sln`
+- Currently there are old System.Net.Http binding redirects that cause exceptions at runtime. They can be removed from all `app.config` files:
+```xml
+<bindingRedirect oldVersion="0.0.0.0-4.1.1.3" newVersion="4.2.0.0" />
+```
+
 # Building the installer and redistributable binaries
 
 The "Installer" folder has some tools and various help files for building native packages for different operating systems. Generally the build is fully cross platform, so you can build on one platform and run on another. The tools for building the packages are usually only found on the OS in question though (e.g. you cannot make an RPM package on Windows).
@@ -36,3 +44,5 @@ The "Installer" folder has some tools and various help files for building native
 The OSX version needs Xamarin Studio to build the tray icon, but the rest works fine. The GTK version is also working on OSX, but does not look native.
 
 When building on Windows, you need to enable the preprocessor macro \_\_WindowsGTK\_\_ and link in the GTK libraries if you want a cross platform build with a GTK tray icon.
+
+The GitHub Action workflow "Build release installers" can be triggered manually in forks to build installers (but artifacts are only kept for 5 days).
