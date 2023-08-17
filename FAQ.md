@@ -10,11 +10,6 @@ Also see the: <a href='https://forum.duplicati.com/c/howto'>Forum howto</a> sect
 
 ***
 
-**Q**: <a name="bizarro_drive"></a>Why is Duplicati erroring on my (emulated) drive ?
-
-**A**: Duplicati's goal is to backup local drives to the cloud. Many people want to backup cloud to the cloud and use some emulation software to make appear a remote resource as a local drive to Duplicati. This is working only in the case where the emulation is perfect or nearly perfect. In practice, this is the case only with remote CIFS (Windows network) resources, on Windows and using Samba on other operating systems. Other cases of emulation are usually not working fully and as such can't be used. So if you have downloaded a 'free' software to make appear a remote resource as a local drive to serve as a Duplicati source, thanks for not complaining on the forum or in Github issues. Test first with a true local resource. If Duplicati works in this case it's the remote access software that is at fault.
-
-***
 
 **Q**: <a name="how_to_setup_email_notifications"></a>How to setup email notifications?
 
