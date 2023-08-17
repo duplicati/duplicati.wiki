@@ -2,6 +2,20 @@
 ## This page contains frequently asked questions, and serves as a place to contain those answers
 Also see the: <a href='https://forum.duplicati.com/c/howto'>Forum howto</a> section for more FAQ
 
+
+**Q**: <a name="bizarro_drive"></a>Why is Duplicati failing when accessing some files to backup from a remote source ?
+
+**A**: Duplicati's goal is to backup local drives to the cloud. However, some people want to backup cloud to the cloud and use emulation softwares to make appear a remote resource as a local drive to serve as a backup source to Duplicati. This is working only in the case where the emulation is perfect or nearly perfect. In practice, this is the case only with remote CIFS (Windows network) resources, on Windows and using Samba on other operating systems. Other cases of emulation are usually not working fully and as such can't be used. So if you have downloaded a 'free' software to make appear a remote resource as a local drive to serve as a Duplicati source, thanks for not complaining on the forum or in Github issues. Test first with a true local resource. If Duplicati works then it's the remote access software that is at fault. Post only on the forum to report success in the (rare) cases when it actually works.
+
+
+***
+
+**Q**: <a name="bizarro_drive"></a>Why is Duplicati erroring on my (emulated) drive ?
+
+**A**: Duplicati's goal is to backup local drives to the cloud. Many people want to backup cloud to the cloud and use some emulation software to make appear a remote resource as a local drive to Duplicati. This is working only in the case where the emulation is perfect or nearly perfect. In practice, this is the case only with remote CIFS (Windows network) resources, on Windows and using Samba on other operating systems. Other cases of emulation are usually not working fully and as such can't be used. So if you have downloaded a 'free' software to make appear a remote resource as a local drive to serve as a Duplicati source, thanks for not complaining on the forum or in Github issues. Test first with a true local resource. If Duplicati works in this case it's the remote access software that is at fault.
+
+***
+
 **Q**: <a name="how_to_setup_email_notifications"></a>How to setup email notifications?
 
 **A**: See this Forum post: <a href='https://forum.duplicati.com/t/how-to-set-up-email-notification/233/6'>How to setup email notification</a>
